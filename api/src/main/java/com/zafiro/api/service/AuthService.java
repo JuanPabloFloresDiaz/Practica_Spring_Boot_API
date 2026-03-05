@@ -75,6 +75,6 @@ public class AuthService {
                 .orElseThrow();
         String token = jwtService.generateToken(modelUsuario);
 
-        return new AuthResponse(token, createdUsuario.nombre(), createdUsuario.rol());
+        return new AuthResponse(token, modelUsuario.getUsername(), createdUsuario.rol());
     }
 }

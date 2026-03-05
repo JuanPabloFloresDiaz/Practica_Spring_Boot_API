@@ -7,38 +7,56 @@ import io.swagger.v3.oas.models.info.License;
 import io.swagger.v3.oas.models.servers.Server;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.util.List;
+
+import io.swagger.v3.oas.models.Components;
+import io.swagger.v3.oas.models.security.SecurityRequirement;
+import io.swagger.v3.oas.models.security.SecurityScheme;
 
 @Configuration
 public class OpenApiConfig {
 
-    @Bean
-    public OpenAPI zafiroOpenApi() {
-        Server devServer = new Server();
-        devServer.setUrl("http://localhost:8080");
-        devServer.setDescription("Servidor de Desarrollo");
+        @Value("${API_PORT:8085}") // Lee el puerto de tu .env, por defecto 8085
+        private String apiPort;
 
-        Contact contact = new Contact();
-        contact.setName("Juan Pablo Flores Díaz");
-        contact.setEmail("pablojuanfd@gmail.com");
+        @Bean
+        public OpenAPI zafiroOpenApi() {
+                Server devServer = new Server();
+                devServer.setUrl("http://localhost:" + apiPort);
+                devServer.setDescription("Servidor de Desarrollo");
 
-        License license = new License()
-                .name("MIT License")
-                .url("https://opensource.org/licenses/MIT");
+                Contact contact = new Contact();
+                contact.setName("Juan Pablo Flores Díaz");
+                contact.setEmail("pablojuanfd@gmail.com");
 
-        Info info = new Info()
-                .title("Zafiro API")
-                .version("1.0.0")
-                .contact(contact)
-                .description("API REST de practica para la entrevista de trabajo en Industrias Zafiro. " +
-                        "Incluye gestión de productos, clientes, ordenes, usuarios, " +
-                        "detalles de ordenes, seguridad, vistas con Thymeleaf, " +
-                        "y más.")
-                .license(license);
+                License license = new License()
+                                .name("MIT License")
+                                .url("https://opensource.org/licenses/MIT");
 
-        return new OpenAPI()
-                .info(info)
-                .servers(List.of(devServer));
-    }
+                Info info = new Info()
+                                .title("Zafiro API")
+                                .version("1.0.0")
+                                .contact(contact)
+                                .description("API REST de practica para la entrevista de trabajo en Industrias Zafiro. "
+                                                +
+                                                "Incluye gestión de productos, clientes, ordenes, usuarios, " +
+                                                "detalles de ordenes, seguridad, vistas con Thymeleaf, " +
+                                                "y más.")
+                                .license(license);
+
+                return new OpenAPI()
+                                .info(info)
+                                .servers(List.of(devServer))
+                                .components(new Components()
+                                                .addSecuritySchemes("bearer-key",
+                                                                new SecurityScheme()
+                                                                                .type(SecurityScheme.Type.HTTP)
+                                                                                .scheme("bearer")
+                                                                                .bearerFormat("JWT")
+                                                                                .in(SecurityScheme.In.HEADER)
+                                                                                .name("Authorization")))
+                                .addSecurityItem(new SecurityRequirement().addList("bearer-key"));
+        }
 }

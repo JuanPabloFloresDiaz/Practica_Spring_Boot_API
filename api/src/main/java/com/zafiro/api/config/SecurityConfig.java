@@ -40,16 +40,23 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable()) // Deshabilita el CSRF
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(authorize -> authorize // Autoriza las peticiones
-                        .requestMatchers("/api/auth/**").permitAll() // Permite el acceso a los endpoints de
-                                                                     // autenticación
-                        .requestMatchers("/api/health").permitAll() // Permite el acceso a la ruta de health
-                        .requestMatchers("/api/info").permitAll() // Permite el acceso a la ruta de info
-                        .requestMatchers("/api/swagger-ui.html").permitAll() // Permite el acceso a la ruta de swagger
-                        .requestMatchers("/api/swagger-ui/**").permitAll() // Permite el acceso a la ruta de swagger
-                        .requestMatchers("/api/v3/api-docs/**").permitAll() // Permite el acceso a la ruta de swagger
-                        .anyRequest().authenticated() // Requiere autenticación para todas las demás peticiones
-                )
+                .authorizeHttpRequests(authorize -> authorize // Autoriza las peticiones// Endpoints públicos de Auth y
+                                                              // salud
+                        .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/api/health", "/api/info").permitAll()
+
+                        // Permitir Swagger y OpenAPI (Rutas estándar de SpringDoc)
+                        .requestMatchers("/swagger-ui/**",
+                                "/v3/api-docs/**",
+                                "/swagger-ui.html",
+                                "/api/swagger-ui/**",
+                                "/api/v3/api-docs/**",
+                                "/api/swagger-ui.html")
+                        .permitAll()
+
+                        // Recursos estáticos para Thymeleaf (opcional si usas CSS/JS)
+                        .requestMatchers("/css/**", "/js/**", "/images/**").permitAll()
+                        .anyRequest().authenticated())
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
