@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+    <header th:fragment="header" class="app-header">
+        <div class="flex items-center gap-2">
+            <!-- Menú toggle o breadcrumbs aquí si se desean -->
+        </div>
+
+        <div class="flex items-center gap-2">
+            <!-- Dropdown o info del usuario logueado -->
+            <span id="header-username" class="font-medium" style="font-weight:600; font-size: 0.875rem;">Usuario</span>
+            <button onclick="logout()" class="btn btn-danger" style="margin-left: 1rem;">Cerrar Sesión</button>
+        </div>
+
+        <script>
+            // Función simple para el header
+            function logout() {
+                removeAuthToken();
+                window.location.href = '/login';
+            }
+        </script>
+    </header>
+</body>
+
+</html>

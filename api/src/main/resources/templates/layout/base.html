@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title layout:title-pattern="$CONTENT_TITLE | $LAYOUT_TITLE">Industrias Zafiro</title>
+    <!-- CSS Principal -->
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <th:block layout:fragment="custom-css"></th:block>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- Sidebar (Opcional, se puede quitar si solo quieres Header) -->
+        <th:block th:unless="${hideSidebar}">
+            <div th:replace="~{layout/sidebar :: sidebar}"></div>
+        </th:block>
+        
+        <!-- Content Area -->
+        <div class="app-content">
+            <!-- Header Nav -->
+            <div th:replace="~{layout/header :: header}"></div>
+            
+            <!-- Main Content -->
+            <main class="app-main">
+                <div layout:fragment="content">
+                    <!-- Contenido específico de cada vista será inyectado aquí -->
+                </div>
+            </main>
+            
+            <!-- Footer -->
+            <div th:replace="~{layout/footer :: footer}"></div>
+        </div>
+    </div>
+
+    <!-- JS Principal -->
+    <script th:src="@{/js/app.js}"></script>
+    <th:block layout:fragment="custom-js"></th:block>
+</body>
+</html>

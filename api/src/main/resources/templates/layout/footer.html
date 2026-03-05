@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+    <footer th:fragment="footer"
+        style="padding: 1.5rem 2rem; border-top: 1px solid var(--border-color); text-align: center; color: var(--text-muted); font-size: 0.875rem;">
+        &copy; <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}">2026</span> Industrias Zafiro. Todos los
+        derechos reservados.
+    </footer>
+</body>
+
+</html>

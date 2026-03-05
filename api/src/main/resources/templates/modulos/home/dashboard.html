@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout/base}">
+
+<head>
+    <title>Dashboard</title>
+</head>
+
+<body>
+
+    <div layout:fragment="content">
+        <h1 style="color: var(--primary-color);">Bienvenido al Sistema de Gestión de Zafiro</h1>
+        <p style="color: var(--text-muted); font-size: 1.125rem;">Selecciona una opción en el menú lateral para comenzar
+            a administrar el inventario y despachos.</p>
+
+        <div class="mt-4 flex gap-2" style="flex-wrap: wrap;">
+            <div class="card" style="flex: 1; min-width: 250px;">
+                <div class="card-header">
+                    <h3 style="margin: 0; font-size: 1.25rem;">Órdenes Activas</h3>
+                </div>
+                <div class="card-body">
+                    <p style="font-size: 2rem; font-weight: 700; color: var(--secondary-color); margin: 0;">--</p>
+                    <p style="color: var(--text-muted); font-size: 0.875rem; margin: 0;">Pendientes de despacho</p>
+                </div>
+            </div>
+
+            <div class="card" style="flex: 1; min-width: 250px;">
+                <div class="card-header">
+                    <h3 style="margin: 0; font-size: 1.25rem;">Clientes Totales</h3>
+                </div>
+                <div class="card-body">
+                    <p style="font-size: 2rem; font-weight: 700; color: var(--accent-color); margin: 0;">--</p>
+                    <p style="color: var(--text-muted); font-size: 0.875rem; margin: 0;">Registrados en el sistema</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <th:block layout:fragment="custom-js">
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                checkAuthAndRedirect();
+
+                // Aquí podrías usar fetchData para cargar las estadísticas reales
+                // const loadDashboardStats = async () => {
+                //      const data = await fetchData('stats/resumen', 'GET');
+                //      ...
+                // };
+            });
+        </script>
+    </th:block>
+
+</body>
+
+</html>

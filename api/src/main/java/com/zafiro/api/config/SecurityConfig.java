@@ -54,6 +54,9 @@ public class SecurityConfig {
                                 "/api/swagger-ui.html")
                         .permitAll()
 
+                        // Rutas de Vistas Thymeleaf (Frontend API-Driven)
+                        .requestMatchers("/", "/login", "/registro", "/dashboard", "/usuarios").permitAll()
+
                         // Recursos estáticos para Thymeleaf (opcional si usas CSS/JS)
                         .requestMatchers("/css/**", "/js/**", "/images/**").permitAll()
                         .anyRequest().authenticated())

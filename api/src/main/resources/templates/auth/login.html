@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión | Industrias Zafiro</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-logo">
+                <h2>INDUSTRIAS ZAFIRO</h2>
+                <p class="text-muted" style="color: var(--text-muted); font-size: 0.875rem;">Ingresa tus credenciales
+                    para acceder</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username" class="form-label">Usuario o Email</label>
+                    <input type="text" id="username" name="username" class="form-control" required
+                        placeholder="tu_usuario">
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <input type="password" id="password" name="password" class="form-control" required
+                        placeholder="••••••••">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem;">Iniciar
+                    Sesión</button>
+            </form>
+        </div>
+    </div>
+
+    <script th:src="@{/js/app.js}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Redirigir a dashboard si ya hay token
+            if (getAuthToken()) {
+                window.location.href = '/dashboard';
+            }
+
+            const loginForm = document.getElementById('loginForm');
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+
+                // Mostrar estado de carga opcionalmente
+                const submitBtn = loginForm.querySelector('button');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = 'Verificando...';
+                submitBtn.disabled = true;
+
+                // Usar fetch estándar para login, ya que fetchData inyecta el token y espera la URL base
+                // Pero como es un POST genérico e inicial, usamos fetch directo
+                try {
+                    const response = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({ username, password })
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        if (data.token) {
+                            setAuthToken(data.token);
+                            window.location.href = '/dashboard';
+                        } else {
+                            throw new Error('No se recibió token en la respuesta');
+                        }
+                    } else {
+                        const errorMsg = await response.text();
+                        showMessage('error', 'Credenciales inválidas o error de servidor.');
+                    }
+                } catch (error) {
+                    console.error("Error de Login:", error);
+                    showMessage('error', 'Error de red al intentar conectar con el servidor.');
+                } finally {
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
