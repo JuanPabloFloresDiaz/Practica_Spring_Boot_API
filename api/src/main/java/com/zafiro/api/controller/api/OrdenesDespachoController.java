@@ -1,5 +1,6 @@
 package com.zafiro.api.controller.api;
 
+import java.util.Map;
 import java.util.UUID;
 
 import org.springframework.data.domain.Page;
@@ -56,6 +57,13 @@ public class OrdenesDespachoController {
         Pageable pageable = PageRequest.of(page, size, Sort.by(direction, sortField));
 
         return ResponseEntity.ok(ordenesDespachoService.getAllOrdenesDespacho(pageable));
+    }
+
+    @GetMapping("/estadisticas")
+    @Operation(summary = "Obtener estadísticas de órdenes", description = "Devuelve el conteo de órdenes agrupadas por estado.")
+    @ApiResponse(responseCode = "200", description = "Estadísticas recuperadas exitosamente")
+    public ResponseEntity<Map<String, Long>> getEstadisticas() {
+        return ResponseEntity.ok(ordenesDespachoService.getEstadisticas());
     }
 
     @GetMapping("/eliminadas")

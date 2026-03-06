@@ -46,7 +46,8 @@ public class ProductosService {
     public List<ProductosSelectResponse> getAllProductosForSelect() {
         return productosRepository.findAllActiveWithStock()
                 .stream()
-                .map(producto -> new ProductosSelectResponse(producto.getId(), producto.getSku(), producto.getNombre()))
+                .map(producto -> new ProductosSelectResponse(producto.getId(), producto.getSku(), producto.getNombre(),
+                        producto.getPrecio()))
                 .collect(Collectors.toList());
     }
 

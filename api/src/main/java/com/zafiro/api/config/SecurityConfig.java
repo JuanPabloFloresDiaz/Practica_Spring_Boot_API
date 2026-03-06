@@ -55,10 +55,12 @@ public class SecurityConfig {
                         .permitAll()
 
                         // Rutas de Vistas Thymeleaf (Frontend API-Driven)
-                        .requestMatchers("/", "/login", "/registro", "/dashboard", "/usuarios").permitAll()
+                        .requestMatchers("/", "/login", "/registro", "/dashboard", "/usuarios", "/ordenes",
+                                "/ordenes/**", "/productos", "/productos/**", "/clientes", "/clientes/**")
+                        .permitAll()
 
                         // Recursos estáticos para Thymeleaf (opcional si usas CSS/JS)
-                        .requestMatchers("/css/**", "/js/**", "/images/**").permitAll()
+                        .requestMatchers("/css/**", "/js/**", "/images/**", "/favicon.ico").permitAll()
                         .anyRequest().authenticated())
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();

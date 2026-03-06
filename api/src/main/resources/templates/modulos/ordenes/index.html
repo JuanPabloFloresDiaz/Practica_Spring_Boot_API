@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout/base}">
+
+<head>
+    <title>Punto de Venta</title>
+    <link rel="stylesheet" th:href="@{/css/ordenes.css}">
+</head>
+
+<body>
+
+    <div layout:fragment="content">
+        <div class="flex justify-between items-center mb-4">
+            <h1 style="margin: 0;">Punto de Venta</h1>
+            <button class="btn btn-secondary" id="btnVerHistorial">Ver Historial de Órdenes</button>
+        </div>
+
+        <div class="pos-container">
+            <!-- Panel Izquierdo: Productos -->
+            <div class="pos-products">
+                <input type="text" id="buscarProductoDesc" class="form-control mb-4" placeholder="Buscar producto...">
+                <div class="products-grid" id="productsGrid">
+                    <p style="text-align: center; width: 100%; color: var(--text-muted);">Cargando productos...</p>
+                </div>
+            </div>
+
+            <!-- Panel Derecho: Carrito -->
+            <div class="pos-cart">
+                <h3 style="margin-top: 0;">Detalle de Orden</h3>
+
+                <div class="form-group mb-2">
+                    <label for="clienteSelect" style="font-size: 0.875rem;">Cliente</label>
+                    <select id="clienteSelect" class="form-control" required
+                        style="font-size: 0.875rem; padding: 0.25rem;">
+                        <option value="">Cargando clientes...</option>
+                    </select>
+                </div>
+
+                <div class="cart-items" id="cartItems">
+                    <!-- Aquí van los items del carrito -->
+                </div>
+
+                <div class="cart-totals">
+                    Total: $<span id="cartTotal">0.00</span>
+                </div>
+
+                <button class="btn btn-primary w-full" id="btnProcesarOrden"
+                    style="padding: 1rem; font-size: 1.1rem;">Procesar Orden</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Historial de Órdenes -->
+    <div id="historialModal" class="modal"
+        style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4);">
+        <div class="modal-content"
+            style="background-color: var(--surface-color); margin: 5% auto; padding: 20px; border: 1px solid var(--border-color); width: 90%; max-width: 900px; border-radius: var(--radius-lg);">
+            <div class="modal-header flex justify-between items-center mb-4">
+                <h3 style="margin: 0;">Historial de Órdenes</h3>
+                <span id="closeHistorialBtn"
+                    style="color: #aaa; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table" id="ordenesTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                            <th>Total</th>
+                            <th>Ver</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordenesTableBody">
+                        <tr>
+                            <td colspan="6" style="text-align: center;">Cargando órdenes...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detalle de Orden -->
+    <div id="detalleModal" class="modal"
+        style="display: none; position: fixed; z-index: 1050; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4);">
+        <div class="modal-content"
+            style="background-color: var(--surface-color); margin: 5% auto; padding: 20px; border: 1px solid var(--border-color); width: 80%; max-width: 700px; border-radius: var(--radius-lg);">
+            <div class="modal-header flex justify-between items-center mb-4">
+                <h3 style="margin: 0;">Detalles de la Orden</h3>
+                <span id="closeDetalleBtn"
+                    style="color: #aaa; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table" id="detalleTable">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Precio Unitario</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="detalleTableBody">
+                        <tr>
+                            <td colspan="4" style="text-align: center;">Cargando detalles...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <th:block layout:fragment="custom-js">
+        <script type="module" th:src="@{/js/controllers/ordenes.js}"></script>
+    </th:block>
+
+</body>
+
+</html>

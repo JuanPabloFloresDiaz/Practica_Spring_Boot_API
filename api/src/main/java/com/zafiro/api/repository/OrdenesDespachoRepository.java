@@ -1,5 +1,6 @@
 package com.zafiro.api.repository;
 
+import java.util.List;
 import java.util.UUID;
 
 import org.springframework.data.domain.Page;
@@ -21,4 +22,7 @@ public interface OrdenesDespachoRepository extends JpaRepository<OrdenesDespacho
 
     @Query("SELECT o FROM OrdenesDespacho o WHERE o.fechaEliminacion IS NOT NULL")
     Page<OrdenesDespacho> findAllDeleted(Pageable pageable);
+
+    @Query("SELECT o.estado, COUNT(o) FROM OrdenesDespacho o WHERE o.fechaEliminacion IS NULL GROUP BY o.estado")
+    List<Object[]> countByEstado();
 }

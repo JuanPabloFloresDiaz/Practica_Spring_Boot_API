@@ -1,7 +1,9 @@
 package com.zafiro.api.service;
 
 import java.time.LocalDateTime;
+import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -54,6 +56,14 @@ public class OrdenesDespachoService {
     public Page<OrdenDespacho> getAllDeletedOrdenesDespacho(Pageable pageable) {
         return ordenesDespachoRepository.findAllDeleted(pageable)
                 .map(ordenesDespachoMapper::toResponse);
+    }
+
+    @Transactional(readOnly = true)
+    public Map<String, Long> getEstadisticas() {
+        return ordenesDespachoRepository.countByEstado().stream()
+                .collect(Collectors.toMap(
+                        result -> result[0].toString(),
+                        result -> ((Number) result[1]).longValue()));
     }
 
     @Transactional(readOnly = true)

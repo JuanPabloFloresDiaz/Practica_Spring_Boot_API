@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout/base}">
+
+<head>
+    <title>Clientes</title>
+</head>
+
+<body>
+
+    <div layout:fragment="content">
+        <div class="flex justify-between items-center mb-4">
+            <h1>Gestión de Clientes</h1>
+            <button class="btn btn-primary" id="btnCrearCliente">+ Nuevo Cliente</button>
+        </div>
+
+        <div class="card">
+            <div class="table-responsive">
+                <table class="table" id="clientesTable">
+                    <thead>
+                        <tr>
+                            <th>Nombre Comercial</th>
+                            <th>NRC</th>
+                            <th>Contacto</th>
+                            <th>Dirección</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientesTableBody">
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 2rem;">Cargando clientes...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Cliente -->
+    <div id="clienteModal" class="modal"
+        style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4);">
+        <div class="modal-content"
+            style="background-color: var(--surface-color); margin: 5% auto; padding: 20px; border: 1px solid var(--border-color); width: 80%; max-width: 600px; border-radius: var(--radius-lg);">
+            <div class="modal-header flex justify-between items-center mb-4">
+                <h3 id="modalTitle" style="margin: 0;">Registro de Cliente</h3>
+                <span id="closeModalBtn"
+                    style="color: #aaa; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            </div>
+            <form id="clienteForm">
+                <input type="hidden" id="clienteId" name="id">
+
+                <div class="form-group mb-4">
+                    <label for="nombreComercial" class="form-label">Nombre Comercial / Empresa</label>
+                    <input type="text" id="nombreComercial" name="nombreComercial" class="form-control" required>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="nrc" class="form-label">NRC</label>
+                    <input type="text" id="nrc" name="nrc" class="form-control" required placeholder="000000-0">
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="contactoNombre" class="form-label">Nombre del Contacto</label>
+                    <input type="text" id="contactoNombre" name="contactoNombre" class="form-control" required>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="direccion" class="form-label">Dirección</label>
+                    <textarea id="direccion" name="direccion" class="form-control" rows="3"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2">
+                    <button type="button" id="cancelModalBtn" class="btn"
+                        style="background-color: transparent; border: 1px solid var(--border-color);">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <th:block layout:fragment="custom-js">
+        <script th:src="@{/js/lib/vanillaTextMask.js}"></script>
+        <script type="module" th:src="@{/js/controllers/clientes.js}"></script>
+    </th:block>
+
+</body>
+
+</html>

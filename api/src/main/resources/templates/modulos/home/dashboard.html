@@ -34,20 +34,23 @@
                 </div>
             </div>
         </div>
+        <div class="mt-4">
+            <div class="card">
+                <div class="card-header">
+                    <h3 style="margin: 0; font-size: 1.25rem;">Estadísticas de Órdenes</h3>
+                </div>
+                <div class="card-body">
+                    <div style="max-width: 600px; margin: auto;">
+                        <canvas id="ordenesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <th:block layout:fragment="custom-js">
-        <script>
-            document.addEventListener('DOMContentLoaded', () => {
-                checkAuthAndRedirect();
-
-                // Aquí podrías usar fetchData para cargar las estadísticas reales
-                // const loadDashboardStats = async () => {
-                //      const data = await fetchData('stats/resumen', 'GET');
-                //      ...
-                // };
-            });
-        </script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script type="module" th:src="@{/js/controllers/dashboard.js}"></script>
     </th:block>
 
 </body>

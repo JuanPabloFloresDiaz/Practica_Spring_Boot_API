@@ -11,7 +11,7 @@
     <div layout:fragment="content">
         <div class="flex justify-between items-center mb-4">
             <h1>Gestión de Usuarios</h1>
-            <button class="btn btn-primary" onclick="openCreateModal()">+ Nuevo Usuario</button>
+            <button class="btn btn-primary" id="btnCrearUsuario">+ Nuevo Usuario</button>
         </div>
 
         <div class="card">
@@ -36,61 +36,65 @@
         </div>
     </div>
 
+    <!-- Modal de Usuario -->
+    <div id="usuarioModal" class="modal"
+        style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4);">
+        <div class="modal-content"
+            style="background-color: var(--surface-color); margin: 10% auto; padding: 20px; border: 1px solid var(--border-color); width: 80%; max-width: 500px; border-radius: var(--radius-lg);">
+            <div class="modal-header flex justify-between items-center mb-4">
+                <h3 id="modalTitle" style="margin: 0;">Registro de Usuario</h3>
+                <span id="closeModalBtn"
+                    style="color: #aaa; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            </div>
+            <form id="usuarioForm">
+                <input type="hidden" id="usuarioId" name="id">
+
+                <div class="form-group mb-4">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" id="username" name="username" class="form-control" required>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="imagenUrl" class="form-label">URL de Imagen</label>
+                    <input type="url" id="imagenUrl" name="imagenUrl" class="form-control" placeholder="Opcional">
+                </div>
+
+                <div class="form-group mb-4" style="display: flex; align-items: center; gap: 0.5rem;">
+                    <input type="checkbox" id="activo" name="activo" checked>
+                    <label for="activo" class="form-label" style="margin-bottom: 0;">Usuario Activo</label>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" name="email" class="form-control" required>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <input type="password" id="password" name="password" class="form-control"
+                        placeholder="Dejar en blanco para no cambiar">
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="rol" class="form-label">Rol</label>
+                    <select id="rol" name="rol" class="form-control" required>
+                        <option value="">Seleccione un Rol</option>
+                        <option value="ROLE_ADMIN">Administrador</option>
+                        <option value="ROLE_USER">Usuario</option>
+                    </select>
+                </div>
+
+                <div class="flex justify-end gap-2">
+                    <button type="button" id="cancelModalBtn" class="btn"
+                        style="background-color: transparent; border: 1px solid var(--border-color);">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <th:block layout:fragment="custom-js">
-        <script>
-            document.addEventListener('DOMContentLoaded', () => {
-                checkAuthAndRedirect();
-                loadUsuarios();
-            });
-
-            const loadUsuarios = async () => {
-                // Usa nuestro fetchData genérico inyectando el token JWT
-                // Notar que el endpoint podría requerir paginación en el futuro: usuarios?page=0&size=10
-                const response = await fetchData('usuarios', 'GET');
-
-                const tbody = document.getElementById('usuariosTableBody');
-                tbody.innerHTML = '';
-
-                if (!response || response.error) {
-                    tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: red;">Error al cargar datos</td></tr>`;
-                    return;
-                }
-
-                // Asumiendo que response es de tipo Page (Page<Usuarios>) por los controladores de Spring Data REST o propios
-                // Si la respuesta es directamente la lisa, usa 'response' directamente.
-                const content = response.content || response.data || response;
-
-                if (Array.isArray(content) && content.length > 0) {
-                    content.forEach(user => {
-                        const tr = document.createElement('tr');
-                        tr.innerHTML = `
-                            <td>${user.username || user.nombre || 'N/A'}</td>
-                            <td>${user.email || 'N/A'}</td>
-                            <td><span style="background-color: var(--background-light); padding: 0.25rem 0.5rem; border-radius: var(--radius-md); font-size: 0.75rem;">${user.rol}</span></td>
-                            <td>
-                                ${user.activo
-                                ? '<span style="color: var(--accent-color); font-weight: 500;">Activo</span>'
-                                : '<span style="color: var(--danger-color); font-weight: 500;">Inactivo</span>'}
-                            </td>
-                            <td>
-                                <button class="btn" style="background-color: transparent; border: 1px solid var(--border-color);" onclick="editUser('${user.id}')">Editar</button>
-                            </td>
-                        `;
-                        tbody.appendChild(tr);
-                    });
-                } else {
-                    tbody.innerHTML = `<tr><td colspan="5" style="text-align: center;">No hay usuarios registrados</td></tr>`;
-                }
-            };
-
-            function openCreateModal() {
-                showMessage('info', 'Funcionalidad de crear no implementada aún en la interfaz pura.');
-            }
-
-            function editUser(id) {
-                showMessage('info', 'Funcionalidad de editar no implementada aún en la interfaz pura. ID: ' + id);
-            }
-        </script>
+        <script type="module" th:src="@{/js/controllers/usuarios.js}"></script>
     </th:block>
 
 </body>
